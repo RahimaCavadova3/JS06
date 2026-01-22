@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS06</title>
+    <style>
+      body {
+        text-align: center;
+        background-color: bisque;
+      }
+      h2,
+      h3 {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      h2 {
+        color: brown;
+      }
+      hr {
+        border: 1px solid brown;
+      }
+      button {
+        color: blanchedalmond;
+        background-color: cadetblue;
+      }
+      input {
+        width: 50px;
+        background-color: blanchedalmond;
+      }
+      table {
+        border-collapse: collapse;
+        margin: 10px auto;
+      }
+      td {
+        padding: 10px;
+        border: 1px solid #333;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Task 1</h2>
+    <h3>
+      Ok düyməsinə basanda, inputa yazılan ədəddən 1-ə qədər ədədlər yazılsın.
+    </h3>
+    <input id="a" type="number" />
+    <button onclick="yaz()">Ok</button>
+    <h3 id="msj"></h3>
+
+    <script>
+      let a = document.getElementById("a");
+      let msj = document.getElementById("msj");
+      let kod = "";
+
+      function yaz() {
+        for (let i = a.value; i >= 1; i--) {
+          kod += i + " ";
+        }
+        msj.innerHTML = kod;
+      }
+    </script>
+
+    <hr />
+
+    <h2>Task 2</h2>
+    <h3>
+      Ok-ə basanda, 1-dən 100-ə kimi yazılmış artmış miqdarı ilə ədədlər
+      yazılsın.
+    </h3>
+    <input id="a1" type="number" />
+    <button onclick="yaz1()">Ok</button>
+    <h3 id="msj1"></h3>
+
+    <script>
+      let a1 = document.getElementById("a1");
+      let msj1 = document.getElementById("msj1");
+      let kod1 = "";
+
+      function yaz1() {
+        for (let i = 1; i <= 100; i += +a1.value) {
+          kod1 += i + " ";
+        }
+        msj1.innerHTML = kod1;
+      }
+    </script>
+
+    <hr />
+
+    <h2>Task 3</h2>
+    <h3>
+      Ok-yə basanda, 1-dən etibarən ikinci qutuya yazılmış artış miqdarı ilə,
+      birinci qutuya yazılmış ədədə qədər saylar yazılsın.
+    </h3>
+    <input id="a2" type="number" />
+    <input id="b2" type="number" />
+    <button onclick="yaz2()">Ok</button>
+    <h3 id="msj2"></h3>
+
+    <script>
+      let a2 = document.getElementById("a2");
+      let b2 = document.getElementById("b2");
+      let msj2 = document.getElementById("msj2");
+      let kod2 = "";
+
+      function yaz2() {
+        for (let i = 1; i <= a2.value; i += +b2.value) {
+          kod2 += i + " ";
+        }
+        msj2.innerHTML = kod2;
+      }
+    </script>
+
+    <hr />
+
+    <h2>Task 4</h2>
+    <h3>
+      Qutuya yazılmış ədəddən 1-ə kimi ədədlər, bir sətrli cədvəlin xanalarına
+      yazılsın.
+    </h3>
+    <input id="a3" type="number" />
+    <button onclick="yaz3()">Ok</button>
+    <table id="cdv"></table>
+
+    <script>
+      let a3 = document.getElementById("a3");
+      let cdv = document.getElementById("cdv");
+      let kod3 = "";
+
+      function yaz3() {
+        for (let i = a3.value; i >= 1; i--) {
+          kod3 += `<td>${i}</td>`;
+        }
+        cdv.innerHTML = kod3;
+      }
+    </script>
+
+    <hr />
+
+    <h2>Task 5</h2>
+    <h3>Fibonaççi ədədlər</h3>
+    <input id="a4" type="number" />
+    <button onclick="yaz4()">=</button>
+    <h3 id="msj4"></h3>
+
+    <script>
+      let a4 = document.getElementById("a4");
+      let msj4 = document.getElementById("msj4");
+      let kod4 = "";
+      let x = 0;
+      let y = 1;
+
+      function yaz4() {
+        for (let i = 0; i <= +a4.value; i++) {
+          kod4 += x + " ";
+          let z = x + y;
+          x = y;
+          y = z;
+        }
+        msj4.innerHTML = kod4;
+      }
+    </script>
+
+    <hr />
+
+    <h2>Task 6</h2>
+    <h3>Kvadrat kök hesabla.</h3>
+    <input id="a5" type="number" />
+    <button onclick="hesabla()">Hesabla</button>
+    <h3 id="msj5"></h3>
+
+    <script>
+      let a5 = document.getElementById("a5");
+      let msj5 = document.getElementById("msj5");
+
+      function hesabla() {
+        if (a5.value >= 0) {
+          msj5.innerHTML = Math.sqrt(a5.value);
+        } else {
+          msj5.innerHTML = `Kökü yoxdur!`;
+        }
+      }
+    </script>
+
+    <hr />
+
+    <h2>Task 7</h2>
+    <h3>Tək və cüt yoxla.</h3>
+    Bir ədəd daxil edin: <input id="a6" type="number" />
+    <button onclick="yoxla()">Yoxla</button>
+    <h3 id="msj6"></h3>
+
+    <script>
+      function yoxla() {
+        let a6 = document.getElementById("a6");
+        let msj6 = document.getElementById("msj6");
+
+        if (a6.value % 2 == 0) {
+          msj6.innerHTML = `${a6.value} cütdür.`;
+        } else {
+          msj6.innerHTML = `${a6.value} təkdir.`;
+        }
+      }
+    </script>
+  </body>
+</html>
